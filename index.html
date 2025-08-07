@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Blossom Boutique - Premium Online Flower Shop</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    :root {
+      --primary: #e84393;
+      --secondary: #6c3483;
+      --accent: #f8c291;
+      --bg: #fff8f9;
+      --text: #222;
+      --card-bg: #fff;
+      --shadow: 0 4px 24px rgba(236, 64, 122, 0.08);
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: 'Segoe UI', 'Arial', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header {
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      color: #fff;
+      padding: 40px 0 30px 0;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+    header h1 {
+      font-size: 2.8rem;
+      letter-spacing: 2px;
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+    header p {
+      font-size: 1.2rem;
+      opacity: 0.92;
+    }
+    nav {
+      background: #fff;
+      box-shadow: var(--shadow);
+      padding: 12px 0;
+      text-align: center;
+    }
+    nav a {
+      color: var(--primary);
+      text-decoration: none;
+      margin: 0 18px;
+      font-weight: 500;
+      font-size: 1.05rem;
+      transition: color 0.2s;
+    }
+    nav a:hover {
+      color: var(--secondary);
+    }
+    .container {
+      max-width: 1100px;
+      margin: 40px auto;
+      padding: 0 24px;
+    }
+    .section-title {
+      font-size: 2rem;
+      color: var(--primary);
+      margin-bottom: 24px;
+      font-weight: 600;
+      text-align: center;
+      letter-spacing: 1px;
+    }
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 32px;
+      margin-bottom: 60px;
+    }
+    .card {
+      background: var(--card-bg);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      transition: transform 0.18s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-bottom: 18px;
+    }
+    .card:hover {
+      transform: translateY(-8px) scale(1.025);
+      box-shadow: 0 8px 32px rgba(236, 64, 122, 0.13);
+    }
+    .card img {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+      border-bottom: 1px solid #f3e6ef;
+    }
+    .card h3 {
+      margin: 18px 0 8px 0;
+      font-size: 1.25rem;
+      color: var(--secondary);
+      font-weight: 600;
+    }
+    .card p {
+      font-size: 1rem;
+      color: #555;
+      margin-bottom: 10px;
+      padding: 0 10px;
+      text-align: center;
+    }
+    .price {
+      color: var(--primary);
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .btn {
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      color: #fff;
+      border: none;
+      border-radius: 24px;
+      padding: 10px 28px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s, box-shadow 0.2s;
+      box-shadow: 0 2px 8px rgba(236, 64, 122, 0.09);
+      margin-top: 8px;
+    }
+    .btn:hover {
+      background: linear-gradient(90deg, var(--secondary), var(--primary));
+      box-shadow: 0 4px 16px rgba(236, 64, 122, 0.18);
+    }
+    /* Reviews */
+    .reviews-section {
+      background: #fff;
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      padding: 36px 24px 24px 24px;
+      margin-bottom: 60px;
+    }
+    .reviews-title {
+      color: var(--secondary);
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+      text-align: center;
+    }
+    .reviews {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      justify-content: center;
+    }
+    .review-card {
+      background: #f8f0fa;
+      border-radius: 14px;
+      box-shadow: 0 2px 8px rgba(236, 64, 122, 0.06);
+      padding: 20px 18px;
+      max-width: 320px;
+      min-width: 220px;
+      flex: 1 1 220px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      position: relative;
+    }
+    .review-card .stars {
+      color: #f7b731;
+      font-size: 1.1rem;
+      margin-bottom: 6px;
+    }
+    .review-card p {
+      font-size: 1rem;
+      color: #444;
+      margin-bottom: 10px;
+    }
+    .reviewer {
+      display: flex;
+      align-items: center;
+      margin-top: 8px;
+    }
+    .reviewer img {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      margin-right: 10px;
+      border: 2px solid #e84393;
+    }
+    .reviewer span {
+      font-weight: 600;
+      color: var(--secondary);
+      font-size: 1rem;
+    }
+    /* Footer */
+    footer {
+      background: #fff;
+      color: #888;
+      text-align: center;
+      padding: 24px 0 16px 0;
+      font-size: 1rem;
+      border-top: 1px solid #f3e6ef;
+      margin-top: 60px;
+    }
+    @media (max-width: 700px) {
+      .container {
+        padding: 0 8px;
+      }
+      .products {
+        grid-template-columns: 1fr;
+      }
+      .reviews {
+        flex-direction: column;
+        gap: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Blossom Boutique</h1>
+    <p>Premium Online Flower Shop – Delivering Freshness & Elegance</p>
+  </header>
+  <nav>
+    <a href="#">Home</a>
+    <a href="#">Shop</a>
+    <a href="#">About</a>
+    <a href="#">Contact</a>
+  </nav>
+  <div class="container">
+    <h2 class="section-title">Featured Bouquets</h2>
+    <!-- New heartwarming image section -->
+    <div style="display:flex;justify-content:center;align-items:center;margin-bottom:40px;">
+      <figure style="margin:0;text-align:center;">
+        <img 
+          src="https://luiflowershop.com/wp-content/uploads/2023/07/IMG-3401-800x1067.jpg" 
+          alt="Person handing flower to happy child" 
+          style="max-width:350px;width:100%;border-radius:18px;box-shadow:0 4px 24px rgba(236,64,122,0.12);margin-bottom:10px;">
+        <figcaption style="color:#6c3483;font-size:1.05rem;margin-top:4px;">
+          Spreading joy, one flower at a time!
+        </figcaption>
+      </figure>
+    </div>
+    <div class="products">
+      <div class="card">
+        <img src="https://img.freepik.com/premium-photo/bouquet-fresh-roses_257123-8906.jpg" alt="Rose Elegance">
+        <h3>Rose Elegance</h3>
+        <p>A classic bouquet of premium red roses, perfect for any romantic occasion.</p>
+        <div class="price">$49.99</div>
+        <button class="btn">Add to Cart</button>
+      </div>
+      <div class="card">
+        <img src="https://live.staticflickr.com/65535/52726943637_4f4e07f539_b.jpg" alt="Spring Harmony">
+        <h3>Spring Harmony</h3>
+        <p>Bright tulips and lilies arranged for a cheerful, vibrant gift.</p>
+        <div class="price">$39.99</div>
+        <button class="btn">Add to Cart</button>
+      </div>
+      <div class="card">
+        <img src="https://tse1.explicit.bing.net/th/id/OIP._cnzI7mdy4IkULt5nJOh9wHaE8?cb=thfvnext&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Orchid Luxe">
+        <h3>Orchid Luxe</h3>
+        <p>Exquisite orchids in a modern arrangement for a touch of luxury.</p>
+        <div class="price">$59.99</div>
+        <button class="btn">Add to Cart</button>
+      </div>
+      <div class="card">
+        <img src="https://tse2.mm.bing.net/th/id/OIP.X0VTD8BUmeYUJ8CoeO_d-QHaE7?cb=thfvnext&w=626&h=417&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Sunshine Basket">
+        <h3>Sunshine Basket</h3>
+        <p>Sunflowers and daisies in a charming basket to brighten any day.</p>
+        <div class="price">$34.99</div>
+        <button class="btn">Add to Cart</button>
+      </div>
+    </div>
+    <section class="reviews-section">
+      <h3 class="reviews-title">Customer Reviews</h3>
+      <div class="reviews">
+        <div class="review-card">
+          <div class="stars">★★★★★</div>
+          <p>Absolutely stunning bouquet! The flowers were fresh and beautifully arranged. Delivery was on time. Highly recommend!</p>
+          <div class="reviewer">
+            <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Reviewer">
+            <span>Emily R.</span>
+          </div>
+        </div>
+        <div class="review-card">
+          <div class="stars">★★★★★</div>
+          <p>Ordered for my mom’s birthday and she loved it. The packaging was elegant and the scent was amazing!</p>
+          <div class="reviewer">
+            <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Reviewer">
+            <span>James T.</span>
+          </div>
+        </div>
+        <div class="review-card">
+          <div class="stars">★★★★☆</div>
+          <p>Great service and beautiful flowers. Would love to see more exotic options in the future.</p>
+          <div class="reviewer">
+            <img src="https://randomuser.me/api/portraits/women/65.jpg" alt="Reviewer">
+            <span>Sophia L.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+<footer>
+  <div style="margin-bottom:12px;">
+    <strong>Contact us:</strong> 
+    <a href="mailto:info@blossomboutique.com" style="color:#e84393;text-decoration:none;">info@blossomboutique.com</a> | 
+    <span>+1 (555) 123-4567</span>
+  </div>
+  <div style="margin-bottom:12px;">
+    <strong>Follow us:</strong>
+    <a href="https://instagram.com/blossomboutique" target="_blank" style="color:#6c3483;text-decoration:none;margin:0 8px;">
+      <img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/instagram.svg" alt="Instagram" style="width:20px;vertical-align:middle;margin-right:4px;">Instagram
+    </a>
+    <a href="https://facebook.com/blossomboutique" target="_blank" style="color:#6c3483;text-decoration:none;margin:0 8px;">
+      <img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/facebook.svg" alt="Facebook" style="width:20px;vertical-align:middle;margin-right:4px;">Facebook
+    </a>
+    <a href="https://twitter.com/blossombouquet" target="_blank" style="color:#6c3483;text-decoration:none;margin:0 8px;">
+      <img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/x.svg" alt="X" style="width:20px;vertical-align:middle;margin-right:4px;">X
+    </a>
+  </div>
+  <div style="margin-bottom:12px;">
+    <strong>Newsletter:</strong>
+    <form style="display:inline-block;vertical-align:middle;" onsubmit="event.preventDefault();alert('Thank you for subscribing!')">
+      <input type="email" placeholder="Your email" required style="padding:6px 12px;border-radius:16px;border:1px solid #e84393;margin-right:6px;">
+      <button type="submit" style="background:linear-gradient(90deg,#e84393,#6c3483);color:#fff;border:none;border-radius:16px;padding:6px 18px;cursor:pointer;">Subscribe</button>
+    </form>
+  </div>
+  <div style="margin-bottom:12px;">
+    <strong>Opening Hours:</strong>
+    <span>Mon-Sat: 8am - 8pm | Sun: 10am - 4pm</span>
+  </div>
+  <div style="margin-bottom:12px;">
+    <strong>Location:</strong>
+    <span>123 Blossom Lane, Flower City, FL 12345</span>
+    <a href="https://www.google.com/maps?q=123+Blossom+Lane,+Flower+City,+FL+12345" target="_blank" style="margin-left:8px;color:#e84393;text-decoration:underline;">View Map</a>
+  </div>
+  <div style="margin-bottom:12px;">
+    <strong>Accepted Payments:</strong>
+    <img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/visa.svg" alt="Visa" style="width:28px;vertical-align:middle;margin:0 4px;">
+    <img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/mastercard.svg" alt="Mastercard" style="width:28px;vertical-align:middle;margin:0 4px;">
+    <img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/paypal.svg" alt="PayPal" style="width:28px;vertical-align:middle;margin:0 4px;">
+  </div>
+  <div style="margin-bottom:12px;">
+    <strong>🌸 100% Satisfaction Guarantee &amp; Free Delivery on Orders Over $50!</strong>
+  </div>
+  &copy; 2025 Blossom Boutique. All rights reserved. | Designed with ♥ for flower lovers.
+</footer>
+<script>
+  // Simple scroll-to-top button
+  const btn = document.createElement('button');
+  btn.textContent = '↑ Top';
+  btn.style.position = 'fixed';
+  btn.style.bottom = '24px';
+  btn.style.right = '24px';
+  btn.style.background = 'linear-gradient(90deg,#e84393,#6c3483)';
+  btn.style.color = '#fff';
+  btn.style.border = 'none';
+  btn.style.borderRadius = '50%';
+  btn.style.width = '48px';
+  btn.style.height = '48px';
+  btn.style.fontSize = '1.3rem';
+  btn.style.cursor = 'pointer';
+  btn.style.boxShadow = '0 2px 8px rgba(236,64,122,0.18)';
+  btn.style.display = 'none';
+  btn.style.zIndex = '9999';
+  btn.title = 'Back to top';
+  btn.onclick = () => window.scrollTo({top:0,behavior:'smooth'});
+  document.body.appendChild(btn);
+  window.addEventListener('scroll', () => {
+    btn.style.display = window.scrollY > 200 ? 'block' : 'none';
+  });
+
+  // Animated flower petals falling
+  function createPetal() {
+    const petal = document.createElement('div');
+    petal.innerHTML = '🌸';
+    petal.style.position = 'fixed';
+    petal.style.left = Math.random() * 100 + 'vw';
+    petal.style.top = '-40px';
+    petal.style.fontSize = (Math.random() * 18 + 18) + 'px';
+    petal.style.opacity = Math.random() * 0.5 + 0.5;
+    petal.style.pointerEvents = 'none';
+    petal.style.zIndex = 999;
+    document.body.appendChild(petal);
+
+    let angle = Math.random() * 2 * Math.PI;
+    let speed = Math.random() * 1.5 + 0.5;
+    let drift = Math.random() * 2 - 1;
+    let top = -40;
+    let left = parseFloat(petal.style.left);
+
+    function fall() {
+      top += speed;
+      left += Math.sin(angle) * drift;
+      petal.style.top = top + 'px';
+      petal.style.left = left + 'px';
+      angle += 0.01;
+      if (top < window.innerHeight + 40) {
+        requestAnimationFrame(fall);
+      } else {
+        petal.remove();
+      }
+    }
+    fall();
+  }
+  setInterval(createPetal, 600);
+
+  // Lightbox for product images
+  document.querySelectorAll('.card img').forEach(img => {
+    img.style.cursor = 'zoom-in';
+    img.addEventListener('click', function() {
+      const overlay = document.createElement('div');
+      overlay.style.position = 'fixed';
+      overlay.style.top = 0;
+      overlay.style.left = 0;
+      overlay.style.width = '100vw';
+      overlay.style.height = '100vh';
+      overlay.style.background = 'rgba(0,0,0,0.7)';
+      overlay.style.display = 'flex';
+      overlay.style.alignItems = 'center';
+      overlay.style.justifyContent = 'center';
+      overlay.style.zIndex = 10000;
+      overlay.onclick = () => overlay.remove();
+
+      const bigImg = document.createElement('img');
+      bigImg.src = img.src;
+      bigImg.alt = img.alt;
+      bigImg.style.maxWidth = '90vw';
+      bigImg.style.maxHeight = '80vh';
+      bigImg.style.borderRadius = '18px';
+      bigImg.style.boxShadow = '0 8px 32px rgba(236,64,122,0.25)';
+      overlay.appendChild(bigImg);
+
+      document.body.appendChild(overlay);
+    });
+  });
+
+  // Animated Add to Cart button feedback
+  document.querySelectorAll('.btn').forEach(btn => {
+    btn.addEventListener('click', function(e) {
+      btn.textContent = '✔ Added!';
+      btn.style.background = 'linear-gradient(90deg,#6c3483,#e84393)';
+      setTimeout(() => {
+        btn.textContent = 'Add to Cart';
+        btn.style.background = 'linear-gradient(90deg,#e84393,#6c3483)';
+      }, 1200);
+    });
+  });
+
+  // Floating chat support widget (fake)
+  const chatBtn = document.createElement('div');
+  chatBtn.innerHTML = '💬';
+  chatBtn.style.position = 'fixed';
+  chatBtn.style.bottom = '90px';
+  chatBtn.style.right = '24px';
+  chatBtn.style.background = '#fff';
+  chatBtn.style.color = '#e84393';
+  chatBtn.style.border = '2px solid #e84393';
+  chatBtn.style.borderRadius = '50%';
+  chatBtn.style.width = '48px';
+  chatBtn.style.height = '48px';
+  chatBtn.style.display = 'flex';
+  chatBtn.style.alignItems = 'center';
+  chatBtn.style.justifyContent = 'center';
+  chatBtn.style.fontSize = '1.5rem';
+  chatBtn.style.cursor = 'pointer';
+  chatBtn.style.boxShadow = '0 2px 8px rgba(236,64,122,0.18)';
+  chatBtn.style.zIndex = '9999';
+  chatBtn.title = 'Chat with us!';
+  document.body.appendChild(chatBtn);
+
+  chatBtn.onclick = function() {
+    alert('Hi! 👋\nHow can we help you today?\n(For demo only, no real chat)');
+  };
+</script>
+</body>
+</html>
